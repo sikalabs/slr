@@ -112,6 +112,8 @@ import (
 	_ "github.com/sikalabs/slr/cmd/training/openshift_creds"
 	_ "github.com/sikalabs/slr/cmd/training/openshift_pull_secret"
 	_ "github.com/sikalabs/slr/cmd/training/otp"
+	_ "github.com/sikalabs/slr/cmd/training/proxmox"
+	_ "github.com/sikalabs/slr/cmd/training/proxmox/generate_interfaces_file"
 	_ "github.com/sikalabs/slr/cmd/training/save_kubeconfig"
 	_ "github.com/sikalabs/slr/cmd/training/set_encryption_password"
 	_ "github.com/sikalabs/slr/cmd/training/setup_git"
