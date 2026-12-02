@@ -19,6 +19,7 @@ var FlagMetadataURL string
 var FlagMetadataFile string
 var FlagOutput string
 var FlagVmbr2Address string
+var FlagVmbr2NAT bool
 
 func init() {
 	proxmox.Cmd.AddCommand(Cmd)
@@ -26,6 +27,7 @@ func init() {
 	Cmd.Flags().StringVarP(&FlagMetadataFile, "metadata-file", "f", "", "Read metadata from JSON file instead of metadata URL")
 	Cmd.Flags().StringVarP(&FlagOutput, "output", "o", "", "Write output to file (e.g. /etc/network/interfaces), default stdout")
 	Cmd.Flags().StringVar(&FlagVmbr2Address, "vmbr2-address", "10.255.0.1/24", "Address of internal bridge vmbr2 (empty to skip)")
+	Cmd.Flags().BoolVar(&FlagVmbr2NAT, "vmbr2-nat", true, "Masquerade vmbr2 network to the internet via vmbr0")
 }
 
 var Cmd = &cobra.Command{
@@ -37,7 +39,7 @@ var Cmd = &cobra.Command{
 		if err != nil {
 			log.Fatalln(err)
 		}
-		out, err := generate(md, FlagVmbr2Address)
+		out, err := generate(md, FlagVmbr2Address, FlagVmbr2NAT)
 		if err != nil {
 			log.Fatalln(err)
 		}
@@ -114,7 +116,7 @@ func cidr(ip *IPv4) (string, error) {
 	return fmt.Sprintf("%s/%d", ip.IPAddress, ones), nil
 }
 
-func generate(md *Metadata, vmbr2Address string) (string, error) {
+func generate(md *Metadata, vmbr2Address string, vmbr2NAT bool) (string, error) {
 	if len(md.Interfaces.Public) == 0 || md.Interfaces.Public[0].IPv4 == nil {
 		return "", fmt.Errorf("no public IPv4 interface in metadata")
 	}
@@ -178,6 +180,18 @@ iface lo inet loopback
 	if vmbr2Address != "" {
 		w("\nauto vmbr2\niface vmbr2 inet static\n    address %s\n    bridge-ports none\n    bridge-stp off\n    bridge-fd 0\n",
 			vmbr2Address)
+		if vmbr2NAT {
+			_, vmbr2Net, err := net.ParseCIDR(vmbr2Address)
+			if err != nil {
+				return "", err
+			}
+			w("    post-up   echo 1 > /proc/sys/net/ipv4/ip_forward\n")
+			w("    post-up   iptables -t nat -A POSTROUTING -s '%s' -o vmbr0 -j MASQUERADE\n", vmbr2Net)
+			w("    post-down iptables -t nat -D POSTROUTING -s '%s' -o vmbr0 -j MASQUERADE\n", vmbr2Net)
+			// conntrack zones, needed for masquerading with the Proxmox firewall enabled on guests
+			w("    post-up   iptables -t raw -I PREROUTING -i fwbr+ -j CT --zone 1\n")
+			w("    post-down iptables -t raw -D PREROUTING -i fwbr+ -j CT --zone 1\n")
+		}
 	}
 
 	return b.String(), nil
