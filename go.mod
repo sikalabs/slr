@@ -33,7 +33,7 @@ require (
 	github.com/sikalabs/scr v0.0.0-20260204224902-04923533d0e8
 	github.com/sikalabs/sikalabs-crypt-go v0.0.0-20251105174759-2ff0fb3fb552
 	github.com/sikalabs/sikalabs-kubernetes-homepage v0.0.0-20251209230004-bf8ccd2e8d1c
-	github.com/sikalabs/sikalabs-kubernetes-oidc-login v0.2.0
+	github.com/sikalabs/sikalabs-kubernetes-oidc-login v0.3.0
 	github.com/sikalabs/slu v0.103.1-0.20261020152609-b0dc9633b2bb
 	github.com/sikalabsx/go-scripts-test v0.0.0-20260909124235-4e95d8207c8a
 	github.com/sikalabsx/gocurl v0.0.0-20260304004350-8838a553586a

@@ -545,8 +545,8 @@ github.com/sikalabs/sikalabs-crypt-go v0.0.0-20251105174759-2ff0fb3fb552 h1:EiLC
 github.com/sikalabs/sikalabs-crypt-go v0.0.0-20251105174759-2ff0fb3fb552/go.mod h1:TrthX6be5utClxOieSRN8T3DOlFZ1oaK/9Ye2oCFaFg=
 github.com/sikalabs/sikalabs-kubernetes-homepage v0.0.0-20251209230004-bf8ccd2e8d1c h1:mt0YTGQNUJuWqkGwkeGnqg1BSJipd8/rLgSsV3zB4XU=
 github.com/sikalabs/sikalabs-kubernetes-homepage v0.0.0-20251209230004-bf8ccd2e8d1c/go.mod h1:MjM3P4+LiaO+TZ6WfUTMvbqcrROLPM7Mh45czikftvQ=
-github.com/sikalabs/sikalabs-kubernetes-oidc-login v0.2.0 h1:k1qWdyopS6xSCWENF3xW7jZJwxttuAcapEBfZzmDVBU=
-github.com/sikalabs/sikalabs-kubernetes-oidc-login v0.2.0/go.mod h1:1PRFzBGa9aUwOF0tjQyUaaVgXUqYMpFiTrtIp7sEZWE=
+github.com/sikalabs/sikalabs-kubernetes-oidc-login v0.3.0 h1:nK8qbnC8cEyyV30zP5kqDxplX2BaE1LeOmMsWjC756c=
+github.com/sikalabs/sikalabs-kubernetes-oidc-login v0.3.0/go.mod h1:1PRFzBGa9aUwOF0tjQyUaaVgXUqYMpFiTrtIp7sEZWE=
 github.com/sikalabs/slu v0.103.1-0.20261020152609-b0dc9633b2bb h1:7AIR1yu6pSiYGTaRQ8DLn7HqAJ5qGsV1BQ6bNS2CHO0=
 github.com/sikalabs/slu v0.103.1-0.20261020152609-b0dc9633b2bb/go.mod h1:gFWbJSUzJnPAunXmXGET0DF8Pd0BY3XJ6Ftl4ry59Sc=
 github.com/sikalabsx/go-scripts-test v0.0.0-20260909124235-4e95d8207c8a h1:JUC4wYkF+ip55gomexhEwzddBtlG7ZHg5sQHKerRnU4=
