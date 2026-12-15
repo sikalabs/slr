@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"regexp"
+	"strings"
 
 	"github.com/sikalabs/slr/cmd/root"
 	"github.com/spf13/cobra"
@@ -41,6 +42,10 @@ func phpVersionFromHeaders(h http.Header) string {
 }
 
 func getPhpVersionFromUrl(url string) (string, error) {
+	if !strings.HasPrefix(url, "http://") && !strings.HasPrefix(url, "https://") {
+		url = "https://" + url
+	}
+
 	version := ""
 	client := &http.Client{
 		// Check headers of redirect responses too
