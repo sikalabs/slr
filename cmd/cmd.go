@@ -32,6 +32,7 @@ import (
 	_ "github.com/sikalabs/slr/cmd/get_hw_info"
 	_ "github.com/sikalabs/slr/cmd/get_jwt_from_oidc"
 	_ "github.com/sikalabs/slr/cmd/get_nodes_from_kubernetes"
+	_ "github.com/sikalabs/slr/cmd/get_php_version_from_url"
 	_ "github.com/sikalabs/slr/cmd/get_tls_from_kubernetes"
 	_ "github.com/sikalabs/slr/cmd/gitlab_create_branch"
 	_ "github.com/sikalabs/slr/cmd/gitlab_create_merge_request"
